@@ -1,0 +1,46 @@
+{
+  "name": "vaultcrypt",
+  "version": "2.4.3",
+  "description": "Secure local password manager and file vault",
+  "main": "electron/main.js",
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "scripts": {
+    "dev": "concurrently \"vite\" \"wait-on http://localhost:5173 && electron .\"",
+    "build": "vite build && electron-builder",
+    "preview": "vite preview",
+    "publish-update": "node scripts/publish-asar.js"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "electron-updater": "^6.1.7",
+    "playwright": "^1.40.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^3.1.0",
+    "concurrently": "^7.6.0",
+    "electron": "^25.0.0",
+    "electron-builder": "^23.6.0",
+    "vite": "^4.5.0",
+    "wait-on": "^7.0.1",
+    "@electron/asar": "^3.2.0"
+  },
+  "build": {
+    "appId": "com.vaultcrypt.app",
+    "productName": "VaultCrypt",
+    "directories": {
+      "output": "dist-app"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "crunchysole",
+      "repo": "vaultcrypt"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*"
+    ]
+  }
+}
